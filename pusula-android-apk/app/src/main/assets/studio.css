@@ -1,0 +1,132 @@
+/* Chart workspace and editing sheets */
+#graph{position:relative}
+#graph .instrument{padding-top:13px}
+#graph #price{padding:6px var(--inset) 11px;display:flex;align-items:center;gap:12px;flex-wrap:wrap;row-gap:2px}
+#graph .prices{height:35px;align-items:center;gap:7px}
+#graph .prices b{font-size:27px;letter-spacing:-1px}
+#graph .prices span{font-size:11px}
+.delta{gap:6px;font-size:11px}
+.delta .muted{display:none}
+#graph .chg{font-size:11px;padding:3px 6px}
+#controls{height:43px}
+#plot{height:clamp(250px,calc(100vh - 374px),760px)}
+#plot.extra{height:max(calc(100vh - 374px),calc(245px + var(--panes)*106px))}
+#bar,#editRail{height:49px;padding:0 12px;gap:6px;border-block:1px solid var(--edge);flex:none}
+#bar button{font-size:13px;padding:0 6px;gap:7px}
+#bar button:first-child,#bar button:nth-child(2){padding-right:11px}
+#bar button:first-child{position:relative}
+#bar button:first-child:after{content:"";position:absolute;right:-1px;height:17px;width:1px;background:var(--edge)}
+#bar button:first-child svg{color:var(--mint)}
+#bar .fx{font-size:20px}
+#shortcuts,#editRail,.formActions,.swatches,.objectRow{display:flex;align-items:center}
+#shortcuts{background:#121924;justify-content:space-around;color:var(--muted);height:43px;flex:none;padding:0 7px}
+#shortcuts button{height:34px;min-height:34px;min-width:31px;flex:1;border-radius:8px}
+#shortcuts svg{width:19px;height:19px}
+#shortcuts button:nth-child(6){border-left:1px solid var(--edge);border-radius:0}
+#shortcuts .on{background:#55e6c119;color:var(--mint)}
+#shortcuts button:disabled{opacity:.29}
+#sketch{position:absolute;top:0;left:0;bottom:auto;right:auto;z-index:3;overflow:hidden;stroke-linejoin:round;stroke-linecap:round;pointer-events:none;touch-action:none}
+#sketch.creating{pointer-events:all;cursor:crosshair}
+#sketch .hit{pointer-events:stroke;cursor:grab}
+#sketch .handleDot,#sketch .inkLabel{pointer-events:all;cursor:grab}
+#sketch .inkLabel text{font:700 11px Manrope,sans-serif}
+#sketch.creating *{pointer-events:none}
+#legend,#panelKeys>div{display:flex;gap:5px;pointer-events:none;position:absolute;z-index:2;left:8px;top:4px;max-width:calc(100% - 80px);flex-wrap:nowrap}
+.legendItem,.moreStudy{height:23px;min-height:23px;flex:0 1 auto;font-size:10.5px;font-weight:700;gap:5px;min-width:0;overflow:hidden;white-space:nowrap;padding:0 5px;background:#0c1018c9;pointer-events:auto;border-radius:5px}
+.legendItem b{font-size:10px;color:#bac6d8;font-weight:600}
+.legendItem:before{content:"";height:2px;width:9px;background:currentColor;border-radius:1px;flex:none}
+.moreStudy{color:var(--mint);background:var(--panel);min-width:26px}
+#hint{bottom:30px;z-index:7;max-width:96%;border-color:#30685a;color:#82f4d9;font-size:12px}
+#editRail{gap:4px}
+.editName{font-size:13px;font-weight:800;flex:1;min-width:0;justify-content:flex-start;text-align:left;line-height:1.25}
+.editName i,.objName i{display:inline-block;width:5px;height:22px;border-radius:4px;flex:none}
+#editRail button:last-child{color:var(--mint);background:#55e6c11a}
+#editRail [data-act=dropInk]{color:var(--down)}
+.toolGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:14px}
+.toolCell{display:flex;flex-direction:column;gap:9px;font-size:12px;font-weight:700;min-height:74px;background:var(--soft);border:1px solid #283142;border-radius:13px;padding:6px 1px;line-height:1.2}
+.toolCell svg{width:23px;height:23px;color:#8fead5}
+.toolCell:active{background:#1b3b39}
+.swatches{justify-content:space-between;gap:3px}
+.swatches button{background:var(--color);height:30px;width:30px;min-height:0;min-width:0;border-radius:50%;color:#101623}
+.swatches button svg{visibility:hidden;stroke-width:3;width:17px;height:17px}
+.swatches .picked{box-shadow:0 0 0 2px var(--panel),0 0 0 3px var(--color)}
+.swatches .picked svg{visibility:visible}
+select,textarea{font:inherit;outline:none;color:var(--text);border-radius:11px;background:var(--bg);padding:12px 10px;width:100%;min-height:44px;border:1px solid #293343}
+textarea{font:14px/1.5 monospace;resize:vertical;user-select:text;-webkit-user-select:text}
+textarea:focus,select:focus{border-color:var(--mint)}
+input[type=range]{padding:0;height:28px;accent-color:var(--mint)}
+.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 12px}
+.fields input{height:45px;font-size:15px}
+.fields div:only-child{grid-column:1/-1}
+.formActions{gap:9px}
+.formActions .altbtn{width:44%;flex:none}
+.error{color:var(--down);margin-top:10px}
+.error:empty{margin:0}
+.objectRow{gap:6px;min-height:64px;border-bottom:1px solid var(--edge);padding:5px 0}
+.objName{flex:1;min-width:0;gap:10px;justify-content:flex-start;text-align:left;font-weight:800}
+.objName span{min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.objName small{display:block;font-size:11px;margin-top:3px;text-overflow:ellipsis;overflow:hidden}
+.objectRow .round{background:none;color:var(--muted)}
+.objectRow.faded .objName{opacity:.48}
+.objectRow .round:active{background:var(--soft)}
+#catalog{max-height:48vh;overflow-y:auto}
+.studyTabs button{font-size:12px}
+#cats .tag{padding:0 11px}
+#catalog .rowbtn{min-height:62px}
+#catalog .selected>svg{color:var(--mint)}
+aside summary{font-size:13px;color:var(--mint);padding:3px 0;cursor:pointer}
+aside .examples{gap:6px}
+.examples .tag{font-size:11px;padding:0 10px}
+#toast{z-index:45}
+body.full #graph #price{padding:0;right:14px}
+body.full #graph .prices b{font-size:18px;line-height:1}
+body.full #graph .instrument{padding:2px 15px}
+body.full #graph .prices{height:44px}
+body.full #shortcuts{height:40px}
+body.full #plot{height:auto;min-height:0;flex:1}
+body.full #bar,body.full #editRail{height:42px}
+@media(max-width:369px){
+ #bar,#editRail{gap:0;padding:0 5px}
+ #bar button{padding:0 4px;gap:5px;font-size:12px}
+ #bar button:nth-child(2){padding-left:6px}
+ #graph .prices b{font-size:24px}
+ .delta>span:nth-child(2){display:none}
+ .toolCell{font-size:11px}
+ #legend .legendItem b{display:none}
+ .swatches button{width:26px;height:26px}
+}
+@media(max-height:745px){
+ #plot{height:clamp(230px,calc(100vh - 338px),640px)}
+ #plot.extra{height:max(calc(100vh - 338px),calc(220px + var(--panes)*94px))}
+ #graph .instrument{padding-top:8px}
+ #graph #price{padding:3px var(--inset) 6px}
+ #graph .prices b{font-size:24px}
+ #graph .prices{height:30px}
+ #bar,#editRail{height:43px}
+ #shortcuts{height:39px}
+}
+@media(min-width:600px){
+ #graph:not([hidden]) #price{display:flex;flex-direction:column;align-items:flex-end;top:7px}
+ .delta .muted{display:inline}
+ #bar{gap:17px}
+ #shortcuts{gap:7px}
+ .toolGrid{grid-template-columns:repeat(5,1fr)}
+}
+@media(orientation:landscape) and (max-height:500px){
+ body.full #graph{padding-right:44px}
+ body.full #shortcuts{position:absolute;right:0;top:0;height:100%;width:44px;flex-direction:column;z-index:6}
+ body.full #graph #price{right:57px;top:1px}
+ body.full #graph .prices{height:34px}
+ body.full #graph .instrument{padding:0 13px}
+ body.full #bar,body.full #editRail{height:37px}
+ body.full #bar button{min-height:36px}
+ .toolCell{min-height:60px}
+}
+
+#sourceFlag{font-size:10px;position:absolute;bottom:5px;right:6px;z-index:3;color:#ffc16b;pointer-events:none;background:#101721f2;border-radius:4px;padding:2px 5px}
+#chart{bottom:20px}
+#hint{bottom:46px}
+#plot{background:var(--bg)}
+#feed{padding-top:4px}
+#plot:has(#sourceFlag[hidden]) #chart{bottom:0}
+#sketch .inkLabel text{font-size:10px}

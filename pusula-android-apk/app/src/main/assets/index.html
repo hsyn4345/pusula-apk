@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://appassets.androidplatform.net https://data-api.binance.vision https://api.binance.com https://api.coingecko.com https://api.alternative.me https://open.er-api.com https://corsproxy.io https://api.allorigins.win wss://data-stream.binance.vision; base-uri 'none'; form-action 'none'">
+<title>Pusula</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="studio.css">
+</head>
+<body>
+<div id="app">
+<header>
+  <button data-act="about" id="logo"><svg viewBox="0 0 32 32" fill="none"><path d="M1 31 9 9 31 1 22 18 16 16Z" fill="#58ECC6"/><path d="m1 31 15-15 7 7Z" fill="#F1F6FF"/></svg>Pusula</button>
+  <div class="spacer"></div>
+  <button id="status" data-act="refresh"><i></i>Bağlanıyor</button>
+  <button data-act="search" data-icon="search" aria-label="Sembol ara"></button>
+  <button data-act="settings" data-icon="sliders-horizontal" aria-label="Ayarlar"></button>
+</header>
+<div id="cmcStrip" hidden></div>
+<main>
+<section id="graph">
+  <div class="instrument">
+    <button id="pair" data-act="search"></button>
+    <div class="spacer"></div>
+    <button id="star" data-act="star" aria-label="İzleme listesine ekle" data-icon="star"></button>
+    <button data-act="addAlert" aria-label="Fiyat alarmı kur" data-icon="bell-plus"></button>
+  </div>
+  <div id="price"></div>
+  <div id="controls"><div id="frames"></div><button id="kind" data-act="kind" aria-label="Grafik türü"></button></div>
+  <div id="plot">
+    <div id="chart"></div>
+    <div id="panelKeys"></div><div id="legend"></div><div id="inspect" hidden></div>
+    <svg id="sketch" xmlns="http://www.w3.org/2000/svg"></svg>
+    <button id="hint" hidden></button>
+    <div id="sourceFlag" hidden></div>
+    <div id="plotMessage" hidden></div>
+  </div>
+  <div id="editRail" hidden></div>
+  <div id="bar">
+    <button data-act="draw"><span data-icon="pen-tool"></span>Çizim</button>
+    <button data-act="studies"><b class="fx">ƒ<span>x</span></b>Göstergeler<small id="studyCount"></small></button>
+    <div class="spacer"></div>
+    <button data-act="layers" data-icon="layers-2" aria-label="Çizim listesi"></button>
+    <button data-act="full" id="full" aria-label="Tam ekran"></button>
+  </div>
+  <div id="shortcuts">
+   <button data-act="line" data-v="trend" data-icon="trending-up" aria-label="Trend çizgisi"></button>
+   <button data-act="line" data-v="horizontal" data-icon="git-commit-horizontal" aria-label="Yatay çizgi"></button>
+   <button data-act="line" data-v="rect" data-icon="rectangle-horizontal" aria-label="Dikdörtgen"></button>
+   <button data-act="line" data-v="fib" data-icon="fib" aria-label="Fibonacci"></button>
+   <button data-act="snap" data-icon="magnet" aria-label="Mıknatıs"></button>
+   <button data-act="undo" data-icon="undo-2" aria-label="Geri al"></button>
+   <button data-act="redo" data-icon="redo-2" aria-label="Yinele"></button>
+   <button data-act="reset" data-icon="scan" aria-label="Grafiği sıfırla"></button>
+  </div>
+  <div id="feed"></div>
+  <div id="range"></div>
+  <div id="details"></div>
+</section>
+<section id="page" hidden></section>
+</main>
+<nav></nav>
+</div>
+<div id="shade" hidden><aside aria-modal="true" role="dialog" aria-labelledby="sheetTitle"></aside></div>
+<div id="toast" role="status" hidden></div>
+<script src="vendor/chart.js"></script>
+<script src="icons.js"></script>
+<script src="archive.js"></script>
+<script src="indicators.js"></script>
+<script src="markets.js"></script>
+<script src="analysis.js"></script>
+<script src="studio.js"></script>
+<script src="chart.js"></script>
+<script src="ink.js"></script>
+<script src="touch.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
