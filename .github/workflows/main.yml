@@ -1,0 +1,34 @@
+name: Pusula Android APK Derle
+
+on:
+  push:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Kodları indir
+        uses: actions/checkout@v4
+
+      - name: JDK 17 Kur
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+
+      - name: Gradle Kur
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.7'
+
+      - name: Debug APK Oluştur
+        working-directory: pusula-android-apk
+        run: gradle assembleDebug
+
+      - name: APK Dosyasını Yayınla
+        uses: actions/upload-artifact@v4
+        with:
+          name: Pusula-3.5-APK
+          path: pusula-android-apk/app/build/outputs/apk/debug/app-debug.apk
